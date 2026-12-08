@@ -1,0 +1,164 @@
+# Projet 1 : Création d'un système de fichiers simplifié en C
+
+## 1. Présentation du projet
+
+Ce projet consiste à développer un système de fichiers simplifié en langage C permettant de simuler le fonctionnement d'un système de gestion de fichiers et de répertoires.
+
+L'objectif est de manipuler les structures de données, les pointeurs, les allocations dynamiques de mémoire et les fonctions de gestion des fichiers et des répertoires.
+
+Le système permet à l'utilisateur de créer, lire, modifier et supprimer des fichiers, mais également de créer des dossiers et de naviguer dans une arborescence.
+
+## 2. Objectifs du projet
+
+- Comprendre et manipuler les structures (`struct`) en langage C.
+- Utiliser les pointeurs et les allocations dynamiques avec `malloc()` et `free()`.
+- Manipuler les chaînes de caractères.
+- Comprendre le fonctionnement d'une structure arborescente.
+- Utiliser la récursivité pour parcourir les répertoires.
+- Concevoir une interface en ligne de commande (CLI).
+
+## 3. Fonctionnalités principales
+
+Le programme propose les fonctionnalités suivantes :
+
+| Fonctionnalité | Description |
+|---|---|
+| Créer un fichier | Créer un fichier avec un nom et un contenu initial. |
+| Lire un fichier | Afficher le contenu d'un fichier existant. |
+| Modifier un fichier | Remplacer le contenu d'un fichier. |
+| Supprimer un fichier | Supprimer un fichier du répertoire actuel. |
+| Créer un dossier | Créer un sous-répertoire. |
+| Lister le contenu | Afficher les fichiers et sous-dossiers d'un répertoire. |
+| Changer de dossier | Naviguer entre les répertoires. |
+| Calculer l'espace mémoire | Calculer la taille totale des contenus des fichiers. |
+
+## 4. Structures de données utilisées
+
+### Structure Fichier
+
+Chaque fichier est représenté par une structure contenant :
+
+- `nom` : le nom du fichier.
+- `contenu` : le contenu textuel du fichier.
+- `taille` : la taille du contenu en octets.
+
+### Structure Repertoire
+
+Chaque répertoire contient :
+
+- `nom` : le nom du répertoire.
+- `fichiers` : un tableau de fichiers.
+- `nbFichiers` : le nombre de fichiers présents.
+- `sousRep` : un tableau de pointeurs vers les sous-répertoires.
+- `nbSousRep` : le nombre de sous-répertoires.
+- `parent` : un pointeur vers le répertoire parent.
+
+Cette organisation permet de construire une arborescence de répertoires.
+
+## 5. Technologies et bibliothèques utilisées
+
+- **Langage :** C
+- **Bibliothèques :**
+  - `stdio.h` : gestion des entrées et sorties.
+  - `stdlib.h` : allocation et libération de mémoire.
+  - `string.h` : manipulation des chaînes de caractères.
+
+## 6. Installation et compilation
+
+### Prérequis
+
+Pour exécuter le programme, il faut disposer :
+- D'un compilateur C (GCC recommandé).
+- D'un terminal ou d'un environnement de développement comme Visual Studio Code.
+
+### Compilation
+
+Ouvrir un terminal dans le dossier contenant le fichier source, puis exécuter :
+
+```bash
+gcc main.c -o systeme_fichiers
+```
+
+### Exécution
+
+Sous Windows :
+
+```bash
+systeme_fichiers.exe
+```
+
+Sous Linux ou macOS :
+
+```bash
+./systeme_fichiers
+```
+
+## 7. Utilisation du programme
+
+Au lancement, un menu interactif s'affiche :
+
+```text
+============================
+DOSSIER ACTUEL : RACINE
+============================
+1. Creer fichier
+2. Lire fichier
+3. Modifier fichier
+4. Supprimer fichier
+5. Creer dossier
+6. Lister contenu
+7. Changer dossier
+8. Espace memoire
+0. Quitter
+Choix :
+```
+
+L'utilisateur doit saisir le numéro correspondant à l'opération souhaitée.
+
+Pour revenir au répertoire parent, il suffit de saisir `..` lors du changement de dossier.
+
+## 8. Organisation de l'arborescence
+
+Exemple d'organisation possible :
+
+```text
+RACINE/
+│
+├── document.txt
+├── notes.txt
+│
+├── Informatique/
+│   ├── programmation.txt
+│   └── exercices.txt
+│
+└── Mathematiques/
+    └── cours.txt
+```
+
+Cette arborescence est simulée en mémoire à l'aide de structures et de pointeurs.
+
+## 9. Gestion de la mémoire
+
+L'allocation dynamique est réalisée avec `malloc()` lors de la création des répertoires.
+
+La fonction récursive `liberer()` permet de parcourir les sous-répertoires et de libérer la mémoire allouée avec `free()` à la fermeture du programme.
+
+La fonction `calculEspace()` permet de calculer récursivement la taille totale des contenus des fichiers présents dans l'arborescence.
+
+## 10. Limites du projet
+
+Le système présente certaines limites :
+
+- Maximum de 20 fichiers par répertoire.
+- Maximum de 10 sous-répertoires par répertoire.
+- Nom des fichiers et dossiers limité à 49 caractères.
+- Contenu de chaque fichier limité à 499 caractères utiles.
+- Les données sont stockées uniquement en mémoire vive (RAM).
+- Les données ne sont pas conservées après la fermeture du programme.
+- La suppression concerne uniquement les fichiers, pas les répertoires.
+
+## 11. Conclusion
+
+Ce projet permet de mettre en pratique plusieurs notions fondamentales de la programmation en C, notamment les structures, les pointeurs, l'allocation dynamique, les tableaux et la récursivité.
+
+Il constitue une introduction à la conception d'un système de gestion de fichiers et permet de mieux comprendre l'organisation hiérarchique des données dans un système informatique.
